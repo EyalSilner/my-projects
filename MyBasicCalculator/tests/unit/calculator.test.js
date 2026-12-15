@@ -231,7 +231,9 @@ describe('input validation', () => {
 
   it(`caps input at ${MAX_INPUT_DIGITS} digits`, () => {
     expect(display('1'.repeat(MAX_INPUT_DIGITS + 3))).toBe('1'.repeat(MAX_INPUT_DIGITS));
-    expect(display('-' + '2'.repeat(MAX_INPUT_DIGITS + 1))).toBe('-' + '2'.repeat(MAX_INPUT_DIGITS));
+    expect(display('-' + '2'.repeat(MAX_INPUT_DIGITS + 1))).toBe(
+      '-' + '2'.repeat(MAX_INPUT_DIGITS),
+    );
     expect(display('1.' + '5'.repeat(MAX_INPUT_DIGITS))).toHaveLength(MAX_INPUT_DIGITS + 1);
   });
 
@@ -425,9 +427,12 @@ describe('keyboard mapping', () => {
     expect(mapKey(key)).toEqual(action);
   });
 
-  it.each(['a', 'Tab', ' ', 'F5', 'ArrowLeft', '%'])('ignores %j', (key) => {
-    expect(mapKey(key)).toBeNull();
-  });
+  it.each(['a', 'Tab', ' ', 'F5', 'ArrowLeft', '%', 'toString', 'constructor'])(
+    'ignores %j',
+    (key) => {
+      expect(mapKey(key)).toBeNull();
+    },
+  );
 });
 
 describe('direct state functions', () => {
