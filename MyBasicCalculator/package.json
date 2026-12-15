@@ -1,0 +1,29 @@
+{
+  "name": "my-basic-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A basic web calculator in HTML, CSS and vanilla JavaScript.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "serve": "http-server . -p 8080 -c-1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "http-server": "^14.1.1",
+    "prettier": "^3.10.3",
+    "vitest": "^5.1.2"
+  }
+}
