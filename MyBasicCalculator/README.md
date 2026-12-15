@@ -6,6 +6,8 @@ A basic calculator website built with plain HTML, CSS and JavaScript: no framewo
 
 **Live:** https://eyalsilner.github.io/my-projects/MyBasicCalculator/
 
+<img src="docs/screenshot.png" alt="The calculator showing 0.1 + 0.2 = 0.3" width="320">
+
 ## Features
 
 - Addition, subtraction, multiplication and division, with buttons for 0–9, `.`, `=`, `C` (clear) and `⌫` (backspace).
@@ -41,6 +43,7 @@ src/ui.js             DOM and keyboard wiring
 src/styles.css        styles
 tests/unit/           Vitest unit tests for calculator.js
 tests/e2e/            Playwright end-to-end tests
+docs/screenshot.png   screenshot used in this README
 ```
 
 ## Run it locally
