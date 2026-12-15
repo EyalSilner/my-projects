@@ -1,0 +1,66 @@
+name: Deploy calculator to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'MyBasicCalculator/index.html'
+      - 'MyBasicCalculator/src/**'
+      - '.github/workflows/calculator-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; let a running deployment finish rather than cancel it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/configure-pages@v5
+
+      # Only the static app goes into the site: no node_modules, tests or configs.
+      # The repo's Pages site lives at /my-projects/, so the calculator is published
+      # under /my-projects/MyBasicCalculator/ with a small landing page at the root.
+      - name: Assemble site
+        run: |
+          mkdir -p _site/MyBasicCalculator
+          cp MyBasicCalculator/index.html _site/MyBasicCalculator/
+          cp -r MyBasicCalculator/src _site/MyBasicCalculator/
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1" />
+              <title>my-projects</title>
+            </head>
+            <body style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem">
+              <h1>my-projects</h1>
+              <ul>
+                <li><a href="MyBasicCalculator/">MyBasicCalculator</a>: a basic web calculator</li>
+              </ul>
+            </body>
+          </html>
+          HTML
+          find _site -type f | sort
+
+      - uses: actions/upload-pages-artifact@v4
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}MyBasicCalculator/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

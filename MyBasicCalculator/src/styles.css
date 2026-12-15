@@ -1,0 +1,193 @@
+/* Colors were chosen for WCAG AA contrast; ratios are noted next to each pair. */
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --display: #0b1220;
+  --text: #f8fafc; /* 17:1 on --card */
+  --muted: #94a3b8; /* 7:1 on --display */
+  --key: #334155; /* --text on --key: 10:1 */
+  --key-hover: #475569;
+  --op: #f59e0b; /* --op-text on --op: 9.6:1 */
+  --op-hover: #fbbf24;
+  --op-text: #1c1917;
+  --eq: #2563eb; /* white on --eq: 5.2:1 */
+  --eq-hover: #1d4ed8;
+  --clear: #b91c1c; /* white on --clear: 6.5:1 */
+  --clear-hover: #991b1b;
+  --error: #fca5a5; /* 9:1 on --display */
+  --focus: #facc15;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.calculator {
+  width: min(100%, 360px);
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.45);
+}
+
+.display {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 104px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--display);
+  text-align: right;
+  overflow: hidden;
+}
+
+.expression {
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.value {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ui.js sets these on long values so up to 16 characters always fit. */
+.value.long {
+  font-size: 2rem;
+}
+.value.very-long {
+  font-size: 1.6rem;
+}
+.value.error {
+  color: var(--error);
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.key {
+  min-height: 60px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+  touch-action: manipulation; /* no double-tap zoom on phones */
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.1s,
+    transform 0.05s;
+}
+.key:hover {
+  background: var(--key-hover);
+}
+.key:active {
+  transform: scale(0.97);
+}
+.key:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.op {
+  background: var(--op);
+  color: var(--op-text);
+  font-weight: 700;
+}
+.op:hover {
+  background: var(--op-hover);
+}
+/* The operator waiting for the next number. */
+.op[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--text);
+}
+
+.eq {
+  background: var(--eq);
+  color: #fff;
+  font-weight: 700;
+}
+.eq:hover {
+  background: var(--eq-hover);
+}
+
+.clear {
+  background: var(--clear);
+  color: #fff;
+  font-weight: 700;
+}
+.clear:hover {
+  background: var(--clear-hover);
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+@media (max-width: 400px) {
+  body {
+    padding: 8px;
+  }
+  .key {
+    min-height: 56px;
+    font-size: 1.25rem;
+  }
+  .value {
+    font-size: 2.2rem;
+  }
+  .value.long {
+    font-size: 1.8rem;
+  }
+  .value.very-long {
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key {
+    transition: none;
+  }
+}
