@@ -13,5 +13,10 @@ export default [
     files: ['tests/**/*.js', '*.config.js'],
     languageOptions: { globals: globals.node },
   },
+  {
+    // Callbacks passed to page.evaluate() run inside the browser.
+    files: ['tests/e2e/**/*.js'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
   prettier,
 ];
